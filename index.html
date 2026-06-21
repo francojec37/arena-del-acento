@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acento Hero - Misión Tilde</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <audio id="musica-fondo" preload="auto" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio>
+    <audio id="musica-celebracion" preload="auto" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3"></audio>
+
+    <div id="pantalla-registro" class="contenedor-plataforma">
+        <span class="etiqueta-categoria">¡Agente Acento!</span>
+        <h1 style="font-size: 2.2rem; margin-bottom: 15px;">¡Bienvenido a la Arena del Acento! ⚡</h1>
+        <p class="descripcion-guia">Escribe tu nombre, activa tu avatar y comienza la misión para dominar las tildes más rápido que nunca.</p>
+        
+        <div class="formulario-registro" style="margin: 30px 0;">
+            <input type="text" id="nombre-alumno" placeholder="Escribe tu nombre aquí..." autocomplete="off">
+            <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap;">
+                <button id="btn-comenzar">¡Iniciar misión! 🚀</button>
+                <button id="btn-select-n1">Entrar Nivel 1</button>
+                <button id="btn-select-n2">Abrir Nivel 2</button>
+            </div>
+                <div class="avatar-panel avatar-main" style="margin-top: 20px; text-align: left; display: flex; align-items: center; gap: 16px;">
+                    <div class="avatar-icon">
+                        <img id="avatar-img-main" class="avatar-img" src="profesora-acento.png" alt="Profesora Acento" onload="document.getElementById('avatar-emoji-main').style.display='none'" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2220%22 fill=%22%234f46e5%22/%3E%3Ccircle cx=%2260%22 cy=%2240%22 r=%2220%22 fill=%22%23fde68a%22/%3E%3Cpath d=%22M30 95c0-17 15-30 30-30s30 13 30 30H30z%22 fill=%22%23fef3c7%22/%3E%3Cpath d=%22M40 45c0-11 9-20 20-20s20 9 20 20%22 fill=%22none%22 stroke=%22%231f2937%22 stroke-width=%226%22/%3E%3C/svg%3E'">
+                        <span id="avatar-emoji-main" class="avatar-emoji">👩‍🏫</span>
+                    </div>
+                    <div style="flex: 1;">
+                        <div class="avatar-text" id="avatar-texto-main">Profesora Acento está lista para acompañarte. Activa su voz y escucha consejos mientras juegas.</div>
+                        <button id="btn-toggle-voz" class="btn-voz" type="button">Activar voz de Profesora Acento</button>
+                    </div>
+                </div>
+                <thead>
+                    <tr style="text-align:left; border-bottom:1px solid #e6e6e6;">
+                        <th>Nombre</th>
+                        <th>Aciertos Nivel 1</th>
+                        <th>Estado Nivel 2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="tbl-nombre">-</td>
+                        <td id="tbl-n1-aciertos">-</td>
+                        <td id="tbl-n2-estado">-</td>
+                    </tr>
+                        <tr>
+                        <td colspan="3" style="padding-top:10px; color:#475569; font-weight:600;">Mejor porcentaje guardado: <strong id="tbl-best-pct">0%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="creditos-autor">
+            Desarrollado por <span>Marilenny Muñoz</span>
+        </div>
+    </div>
+
+    <div id="pantalla-juego" class="contenedor-plataforma" style="display: none;">
+        <div class="contenedor-audio">
+            <button id="btn-musica">🔈 Música: APAGADA</button>
+        </div>
+
+        <header class="bloque-inicio">
+            <span class="etiqueta-categoria">Misión 1: Batalla de Tildes</span>
+            <h1>Acento Hero: Misión Tilde ✍️</h1>
+            <p class="descripcion-guia">Completa las pruebas y domina el poder de la ortografía en esta aventura interactiva.</p>
+        </header>
+
+        <div class="avatar-panel">
+            <div class="avatar-icon">
+                <img id="avatar-img-n1" class="avatar-img" src="profesora-acento.png" alt="Profesora Acento" onload="document.getElementById('avatar-emoji-n1').style.display='none'" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2220%22 fill=%22%234f46e5%22/%3E%3Ccircle cx=%2260%22 cy=%2240%22 r=%2220%22 fill=%22%23fde68a%22/%3E%3Cpath d=%22M30 95c0-17 15-30 30-30s30 13 30 30H30z%22 fill=%22%23fef3c7%22/%3E%3Cpath d=%22M40 45c0-11 9-20 20-20s20 9 20 20%22 fill=%22none%22 stroke=%22%231f2937%22 stroke-width=%226%22/%3E%3C/svg%3E'">
+                <span id="avatar-emoji-n1" class="avatar-emoji">👩‍🏫</span>
+            </div>
+            <div class="avatar-text" id="avatar-texto-n1">Hola, soy la Profesora Acento. Observa la palabra y elige con calma.</div>
+        </div>
+
+        <main class="pantalla-palabra">
+            <p class="indicador-silaba">Identifica la sílaba tónica</p>
+            <div class="tarjeta-visual">
+                <h2 id="palabra-pantalla">---</h2>
+            </div>
+            <p class="pregunta-guia">¿Qué tipo de palabra es?</p>
+        </main>
+
+        <section class="seccion-opciones">
+            <button class="boton-respuesta" data-answer="Aguda">Aguda</button>
+            <button class="boton-respuesta" data-answer="Grave">Grave</button>
+            <button class="boton-respuesta" data-answer="Esdrújula">Esdrújula</button>
+        </section>
+
+        <section class="zona-retroalimentacion" style="margin: 15px 0; min-height: 60px;">
+            <div id="mensaje-resultado" role="status" aria-live="polite" style="font-weight: bold; font-size: 1.4rem; transition: all 0.3s;"></div>
+            <div id="mensaje-explicacion" style="color: #334155; font-size: 1rem; margin-top: 8px; font-style: italic; line-height: 1.4;"></div>
+        </section>
+
+        <footer class="barra-estado">
+            <div class="marcador-puntos">
+                <span>Puntuación: <strong id="puntos-pantalla">0</strong></span>
+            </div>
+            <div class="progreso-texto">
+                <span>Palabra <span id="progreso-pantalla">1</span> de 12</span>
+            </div>
+            <div class="bonus-texto">
+                <span>Racha: <strong id="racha-pantalla">0</strong></span>
+            </div>
+        </footer>
+
+        <div class="creditos-autor">
+            Desarrollado por <span>Marilenny Muñoz</span>
+        </div>
+        <button id="btn-volver-principal1" class="btn-reiniciar" style="margin-top:18px;">⬅️ Volver al inicio</button>
+    </div>
+
+    <div id="pantalla-diploma1" class="tarjeta-diploma" style="display: none;">
+        <div class="marco-diploma">
+            <div class="decoracion-laurel">🌿🏅🌿</div>
+            <h2>DIPLOMA DE EXCELENCIA</h2>
+            <p class="texto-otorgado">Otorgado con orgullo a:</p>
+            <h3 class="diploma-nombre">[Nombre del Alumno]</h3>
+            <p class="texto-motivo">Por haber completado con éxito el <strong>Nivel 1: Identificación de Sílaba Tónica</strong> de forma interactiva.</p>
+            
+            <div class="tabla-reporte">
+                <div class="col-reporte">🎯 Aciertos: <span id="d1-correctas" class="txt-verde">0</span></div>
+                <div class="col-reporte">❌ Errores: <span id="d1-erradas" class="txt-rojo">0</span></div>
+                <div class="col-reporte">🏆 Eficacia: <span id="d1-porcentaje">0%</span></div>
+            </div>
+
+            <div class="firma-autor">
+                <div class="linea-firma"></div>
+                <p>Prof. Marilenny Muñoz</p>
+                <span>Directora de la Academia</span>
+            </div>
+        </div>
+        <button id="btn-avanzar-nivel" class="btn-avanzar-nivel">¡Ir al Nivel 2! 🚀</button>
+    </div>
+
+    <div id="pantalla-juego2" class="contenedor-plataforma" style="display: none;">
+        <header class="bloque-inicio">
+            <span class="etiqueta-categoria" style="background: linear-gradient(45deg, #3b82f6, #1d4ed8);">Nivel 2: Carrera de Tildes</span>
+            <h1 style="font-size: 2.3rem;">¿Lleva o no lleva Tilde? 🏃‍♂️</h1>
+            <p class="descripcion-guia">¡Cuidado! El reloj está corriendo. Decide rápido si la palabra en pantalla debe tildarse.</p>
+        </header>
+
+        <div class="avatar-panel">
+            <div class="avatar-icon">
+                <img id="avatar-img-n2" class="avatar-img" src="profesora-acento.png" alt="Profesora Acento" onload="document.getElementById('avatar-emoji-n2').style.display='none'" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2220%22 fill=%22%234f46e5%22/%3E%3Ccircle cx=%2260%22 cy=%2240%22 r=%2220%22 fill=%22%23fde68a%22/%3E%3Cpath d=%22M30 95c0-17 15-30 30-30s30 13 30 30H30z%22 fill=%22%23fef3c7%22/%3E%3Cpath d=%22M40 45c0-11 9-20 20-20s20 9 20 20%22 fill=%22none%22 stroke=%22%231f2937%22 stroke-width=%226%22/%3E%3C/svg%3E'">
+                <span id="avatar-emoji-n2" class="avatar-emoji">👩‍🏫</span>
+            </div>
+            <div class="avatar-text" id="avatar-texto-n2">Profesora Acento te acompaña: responde rápido y aprende con cada intento.</div>
+        </div>
+
+        <div class="contenedor-reloj">
+            <div id="barra-tiempo"></div>
+        </div>
+
+        <main class="pantalla-palabra" style="margin: 25px 0;">
+            <p class="indicador-silaba" style="color:#ef4444; animation: none;">⏱️ ¡Decide antes de que el tiempo se agote!</p>
+            <div class="tarjeta-visual" style="background: linear-gradient(135deg, #7c3aed 0%, #4338ca 100%); box-shadow: 0 12px 25px rgba(124, 58, 237, 0.35);">
+                <h2 id="palabra-pantalla2">---</h2>
+            </div>
+        </main>
+
+        <section class="seccion-opciones-nivel2">
+            <button class="btn-si-no btn-si" data-tilde="true">¡SÍ LLEVA! 👍</button>
+            <button class="btn-si-no btn-no" data-tilde="false">¡NO LLEVA! 👎</button>
+        </section>
+
+        <section class="zona-retroalimentacion" style="margin: 15px 0; min-height: 60px;">
+            <div id="mensaje-resultado2" role="status" aria-live="polite" style="font-weight: bold; font-size: 1.4rem;"></div>
+            <div id="mensaje-explicacion2" style="color: #334155; font-size: 1rem; margin-top: 8px; font-style: italic; line-height: 1.4;"></div>
+        </section>
+
+        <footer class="barra-estado">
+            <div class="marcador-puntos">
+                <span>Puntos Nivel 2: <strong id="puntos-pantalla2" style="color:#7c3aed; background-color:#f5f3ff;">0</strong></span>
+            </div>
+            <div class="progreso-texto" id="pista-carrera">
+                🏃‍♂️ 🏁
+            </div>
+            <div class="bonus-texto">
+                <span>Racha: <strong id="racha-pantalla">0</strong></span>
+            </div>
+        </footer>
+
+        <button id="btn-volver-principal2" class="btn-reiniciar" style="margin-top:18px;">⬅️ Volver al inicio</button>
+
+        <div class="creditos-autor">
+            Desarrollado por <span>Marilenny Muñoz</span>
+        </div>
+    </div>
+
+    <div id="pantalla-diploma2" class="tarjeta-diploma" style="display: none;">
+        <div class="marco-diploma" style="border-color: #7c3aed; background: radial-gradient(circle, #fbfaff 0%, #ffffff 100%);">
+            <div class="decoracion-laurel" style="font-size:3rem;">👑🏆🥇</div>
+            <h2 style="color: #6d28d9;">GRAN MAESTRO ORTOGRÁFICO</h2>
+            <p class="texto-otorgado">Certificado de Honor otorgado a:</p>
+            <h3 class="diploma-nombre" style="border-color: #7c3aed; color: #1e1b4b;">[Nombre del Alumno]</h3>
+            <p class="texto-motivo">Por haber conquistado de forma invicta el <strong>Taller Completo de Acentuación y Reglas de Tildes (Nivel 1 y 2)</strong> con un desempeño excepcional ante el reloj.</p>
+            
+            <div class="tabla-reporte" style="background-color: #f5f3ff; border-color: #ddd6fe;">
+                <div class="col-reporte">🎯 Total Aciertos: <span id="d2-correctas" class="txt-verde">0</span></div>
+                <div class="col-reporte">❌ Total Errores: <span id="d2-erradas" class="txt-rojo">0</span></div>
+                <div class="col-reporte">⚡ Eficacia Global: <span id="d2-porcentaje" style="color: #7c3aed;">0%</span></div>
+            </div>
+
+            <div class="firma-autor">
+                <div class="linea-firma"></div>
+                <p>Prof. Marilenny Muñoz</p>
+                <span>Directora de la Academia</span>
+            </div>
+        </div>
+        <button id="btn-reiniciar" class="btn-reiniciar">🔄 Volver al Inicio</button>
+    </div>
+
+    <div id="confetti-container" class="confetti-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
